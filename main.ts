@@ -32,12 +32,24 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
 // screenshots/ and dossier.json).
 const caps: DossierCaps = {
+  // Emberfall Vale — the open-world game this entry hands in. The vale
+  // itself lives under game/ (index.html plus src/ modules for world,
+  // rendering, input, HUD and audio); this entrypoint is only the
+  // courier: `node main.ts` builds the dossier, copies game/ and
+  // screenshots/ into the output directory (MAKEFUN_OUTPUT_DIR when
+  // set), and writes dossier.json beside them. Emberfall Vale entered
+  // with four screenshots (play, start, map, end), so the image
+  // allowance below is four frames at a quarter megabyte apiece; the
+  // text budget has to quote index.html and every src/ module whole,
+  // which is why it sits at the full 163840 bytes rather than trimmed.
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+
+console.log('Emberfall Vale: assembling the hand-in dossier for game/ and its four screenshots.');
 try {
   writeFileSync(
     join(out, 'dossier.json'),
